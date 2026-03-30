@@ -558,9 +558,6 @@ export default function App() {
             <span style={{ fontSize: 22 }}>🗺️</span>
             <span style={{ fontWeight: 900, fontSize: 18, color: "#0A0A0A", letterSpacing: "-0.5px" }}>Travel<span style={{ color: "#6366F1" }}>Genie</span></span>
           </div>
-          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <span style={{ fontSize: 12, color: "#6B7280", background: "#F3F4F6", borderRadius: 20, padding: "5px 12px", fontWeight: 500 }}>🎓 For College Students</span>
-          </div>
         </div>
       </nav>
 
