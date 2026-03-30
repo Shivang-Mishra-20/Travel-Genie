@@ -1,0 +1,51 @@
+CITY_DATA = {
+    "Agra":       {"category":"heritage","attractions":["Taj Mahal","Agra Fort","Fatehpur Sikri","Mehtab Bagh","Itimad-ud-Daulah"],"food":["Petha","Dal Moth","Bedai Sabzi","Mughlai Biryani"],"summary":"Home to the eternal Taj Mahal — a bucket-list destination with Mughal grandeur at every corner."},
+    "Jaipur":     {"category":"heritage","attractions":["Amber Fort","Hawa Mahal","City Palace","Jantar Mantar","Nahargarh Fort"],"food":["Dal Baati Churma","Ghewar","Laal Maas","Pyaaz Kachori"],"summary":"The Pink City glows with royal forts, vibrant bazaars, and Rajasthani cuisine that's unforgettable."},
+    "Goa":        {"category":"nature","attractions":["Baga Beach","Old Goa Churches","Dudhsagar Falls","Anjuna Flea Market","Fort Aguada"],"food":["Fish Curry Rice","Bebinca","Pork Vindaloo","Feni"],"summary":"Sun, sea, seafood — Goa's beaches, Portuguese heritage and vibrant nightlife make it irresistible."},
+    "Manali":     {"category":"adventure","attractions":["Solang Valley","Rohtang Pass","Hidimba Temple","Old Manali","Beas River Rafting"],"food":["Siddu","Trout Fish","Momos","Chha Gosht"],"summary":"Snow-capped peaks, river rafting, and Himalayan cafes — Manali is every student's dream escape."},
+    "Varanasi":   {"category":"religious","attractions":["Dashashwamedh Ghat","Kashi Vishwanath Temple","Sarnath","Ganga Aarti","Manikarnika Ghat"],"food":["Banarasi Paan","Kachori Sabzi","Lassi","Malaiyo"],"summary":"India's spiritual capital — the Ganga Aarti at dusk will change how you see the world."},
+    "Udaipur":    {"category":"heritage","attractions":["City Palace","Lake Pichola","Jag Mandir","Monsoon Palace","Fateh Sagar Lake"],"food":["Dal Baati Churma","Mawa Kachori","Laal Maas","Raab"],"summary":"The City of Lakes — every view is a painting, every meal a royal feast."},
+    "Rishikesh":  {"category":"adventure","attractions":["Lakshman Jhula","River Rafting","Neer Garh Waterfall","Beatles Ashram","Triveni Ghat"],"food":["Aloo Puri","Chole Bhature","Rhododendron Juice","Herbal Tea"],"summary":"The yoga and adventure capital — rafting, bungee jumping, and spiritual vibes all in one place."},
+    "Shimla":     {"category":"nature","attractions":["Mall Road","Jakhu Temple","Christ Church","Kufri","Chadwick Falls"],"food":["Sidu","Babru","Chana Madra","Kullu Trout"],"summary":"Colonial charm meets Himalayan beauty — Mall Road strolls and snow peaks are pure magic."},
+    "Leh":        {"category":"adventure","attractions":["Pangong Lake","Nubra Valley","Khardung La","Shanti Stupa","Hemis Monastery"],"food":["Thukpa","Skyu","Butter Tea","Momos"],"summary":"The crown of India — surreal landscapes, ancient monasteries, and the world's highest motorable roads."},
+    "Hampi":      {"category":"heritage","attractions":["Virupaksha Temple","Vittala Temple","Hampi Bazaar","Matanga Hill","Lotus Mahal"],"food":["Holige","Bisi Bele Bath","Coconut Chutney","Jolada Rotti"],"summary":"A UNESCO World Heritage Site — boulder-strewn ruins of the Vijayanagara Empire frozen in time."},
+    "Munnar":     {"category":"nature","attractions":["Tea Estates","Eravikulam National Park","Mattupetty Dam","Anamudi Peak","Photo Point"],"food":["Kerala Sadhya","Appam Stew","Beef Fry","Sulaimani Tea"],"summary":"Rolling green tea estates, misty peaks, and cool mountain air — the perfect digital detox."},
+    "Pondicherry":{"category":"city","attractions":["French Quarter","Auroville","Promenade Beach","Sri Aurobindo Ashram","Paradise Beach"],"food":["Crepes","Baguette","Bouillabaisse","Filter Coffee"],"summary":"A French-Indian fusion town with café culture, spiritual vibes, and gorgeous colonial streets."},
+    "Pushkar":    {"category":"religious","attractions":["Brahma Temple","Pushkar Lake","Savitri Temple","Camel Fair Ground","Varaha Temple"],"food":["Malpua","Paneer Tikka","Lassi","Rabri"],"summary":"Home to the world's only Brahma temple — a holy lake town with a magical desert sunset."},
+    "Amritsar":   {"category":"religious","attractions":["Golden Temple","Jallianwala Bagh","Wagah Border","Durgiana Temple","Gobindgarh Fort"],"food":["Amritsari Kulcha","Sarson Da Saag","Jalebi","Lassi"],"summary":"The spiritual heart of Punjab — the Golden Temple's reflection at night is worth every rupee."},
+    "Ooty":       {"category":"nature","attractions":["Ooty Lake","Botanical Gardens","Nilgiri Mountain Railway","Doddabetta Peak","Rose Garden"],"food":["Nilgiri Tea","Varkey","Home-made Chocolate","Ooty Fudge"],"summary":"The Queen of Hill Stations — toy train rides, eucalyptus forests, and homemade chocolate shops."},
+    "Kochi":      {"category":"city","attractions":["Chinese Fishing Nets","Fort Kochi","Mattancherry Palace","Kathakali Show","Marine Drive"],"food":["Kerala Fish Curry","Appam","Prawn Moilee","Banana Chips"],"summary":"A spice-scented port city where Chinese nets meet colonial churches and backwater canals."},
+    "Delhi":      {"category":"city","attractions":["Red Fort","India Gate","Qutub Minar","Chandni Chowk","Lotus Temple"],"food":["Chole Bhature","Butter Chicken","Paranthas","Golgappa"],"summary":"India's capital — 1,000 years of history in every lane, and street food that rivals any restaurant."},
+    "Mumbai":     {"category":"city","attractions":["Gateway of India","Marine Drive","Elephanta Caves","Dharavi","Chhatrapati Shivaji Terminus"],"food":["Vada Pav","Pav Bhaji","Bombil Fry","Cutting Chai"],"summary":"The city that never sleeps — Bollywood dreams, colonial grandeur, and the world's best street food."},
+    "Kolkata":    {"category":"city","attractions":["Victoria Memorial","Howrah Bridge","Park Street","Dakshineswar Temple","Indian Museum"],"food":["Rasgulla","Kathi Roll","Mishti Doi","Hilsa Fish"],"summary":"The city of joy — colonial grandeur, literary cafés, Durga Puja fervour, and iconic sweets."},
+    "Bengaluru":  {"category":"city","attractions":["Lalbagh Garden","Cubbon Park","Tipu Sultan Palace","UB City","ISKCON Temple"],"food":["Masala Dosa","Rava Idli","Filter Coffee","Bisi Bele Bath"],"summary":"The garden city turned startup hub — craft beer, climate comfort, and South India's best dosas."},
+    "Hyderabad":  {"category":"city","attractions":["Charminar","Golconda Fort","Ramoji Film City","Hussain Sagar","Salar Jung Museum"],"food":["Hyderabadi Biryani","Haleem","Qubani ka Meetha","Mirchi ka Salan"],"summary":"Nizam's legacy lives in Charminar and the world-famous dum biryani — a royal city at budget prices."},
+    "Mysuru":     {"category":"heritage","attractions":["Mysore Palace","Chamundi Hills","Brindavan Gardens","Zoo","Somnathpur Temple"],"food":["Mysore Pak","Masala Dosa","Neer Dosa","Obbattu"],"summary":"The city of palaces — Mysore Palace illuminated on Sundays is one of India's greatest sights."},
+    "Jaisalmer":  {"category":"adventure","attractions":["Golden Fort","Sam Sand Dunes","Patwon Ki Haveli","Gadisar Lake","Kuldhara Village"],"food":["Ker Sangri","Dal Baati","Ghotua Ladoo","Murabba"],"summary":"The Golden City rising from the Thar desert — camel safaris, starlit dunes, and haveli magic."},
+    "Dharamshala":{"category":"nature","attractions":["McLeod Ganj","Namgyal Monastery","Bhagsu Waterfall","Triund Trek","HPCA Stadium"],"food":["Momos","Thukpa","Tibetan Bread","Masala Chai"],"summary":"The little Lhasa — Tibetan culture, Himalayan treks, and the Dalai Lama's serene presence."},
+    "Indore":     {"category":"city","attractions":["Sarafa Night Bazaar","Rajwada Palace","Lal Bagh Palace","Khajrana Temple","Patalpani"],"food":["Poha Jalebi","Garadu","Bhutte Ka Kees","Shikanji"],"summary":"India's cleanest city and food capital — Sarafa's midnight street food is a bucket-list experience."},
+    "Lucknow":    {"category":"city","attractions":["Bara Imambara","Rumi Darwaza","Hazratganj","British Residency","Chota Imambara"],"food":["Tunday Kebabs","Biryani","Sheermal","Malai Paan"],"summary":"The city of Nawabs — tehzeeb, tundey kebabs, and living Mughal architecture in every lane."},
+    "Bhopal":     {"category":"city","attractions":["Upper Lake","Bhojpur Temple","Van Vihar","Tribal Museum","Sanchi Day Trip"],"food":["Bhutte Ka Kees","Poha Jalebi","Dal Bafla","Shikanji"],"summary":"The City of Lakes — peaceful upper lake, heritage sites, and Madhya Pradesh's warm hospitality."},
+    "Pachmarhi":  {"category":"nature","attractions":["Bee Falls","Dhoopgarh Sunset Point","Pandav Caves","Jata Shankar","Handi Khoh"],"food":["Pakodas","Corn Bhutta","Local Hill Thali","Forest Honey"],"summary":"Lush green escapes with waterfalls, viewpoints, and fresh mountain air — perfect to recharge."},
+    "Ujjain":     {"category":"religious","attractions":["Mahakaleshwar Temple","Ram Ghat","Kal Bhairav Temple","Vedha Shala","Harsiddhi Temple"],"food":["Poha-Jalebi","Dal Bafla","Malpua","Shrikhand"],"summary":"A spiritually enriching journey with ancient temples, serene ghats, and authentic street food."},
+    "Chennai":    {"category":"city","attractions":["Marina Beach","Kapaleeshwarar Temple","Fort St. George","Mahabalipuram","DakshinaChitra"],"food":["Filter Coffee","Chettinad Curry","Idli Sambar","Pongal"],"summary":"The gateway to South India — classical dance, temple architecture, and the longest urban beach."},
+    "Pune":       {"category":"city","attractions":["Shaniwar Wada","Aga Khan Palace","Sinhagad Fort","Osho Ashram","Pataleshwar Caves"],"food":["Misal Pav","Puran Poli","Bhakarwadi","Mastani"],"summary":"Oxford of the East meets the food capital of Maharashtra — young, vibrant and endlessly energetic."},
+}
+
+DEFAULT_CITY = {
+    "category": "city",
+    "attractions": ["City Palace", "Local Heritage Museum", "Main Temple", "River Ghat", "Central Bazaar"],
+    "food": ["Local Thali", "Street Chaat", "Regional Sweet", "Famous Snack"],
+    "summary": "A vibrant destination packed with culture, history, and incredible local flavours waiting to be explored."
+}
+
+
+def select_destination_info(city: str) -> dict:
+    # Try exact match first
+    if city in CITY_DATA:
+        return CITY_DATA[city]
+    # Try case-insensitive
+    for k, v in CITY_DATA.items():
+        if k.lower() == city.lower():
+            return v
+    return {**DEFAULT_CITY, "summary": f"Explore the wonderful city of {city} — rich in culture, history, and local experiences."}

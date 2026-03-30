@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Ujjain",
+    "distance_km": 185,
+    "travel_cost": 280,
+    "avg_stay_cost": 700,
+    "category": "religious",
+    "best_for": ["solo", "group"],
+    "attractions": ["Mahakaleshwar Temple", "Ram Ghat", "Kal Bhairav Temple", "Vedha Shala Observatory", "Harsiddhi Temple"],
+    "food_specialties": ["Poha-Jalebi", "Dal Bafla", "Malpua", "Shrikhand"],
+    "summary": "A spiritually enriching journey with ancient temples, serene ghats, and authentic street food."
+  },
+  {
+    "name": "Pachmarhi",
+    "distance_km": 195,
+    "travel_cost": 350,
+    "avg_stay_cost": 1200,
+    "category": "nature",
+    "best_for": ["group", "couple"],
+    "attractions": ["Bee Falls", "Dhoopgarh Sunset Point", "Pandav Caves", "Jata Shankar", "Handi Khoh"],
+    "food_specialties": ["Pakodas", "Corn Bhutta", "Local Hill Thali"],
+    "summary": "Lush green escapes with waterfalls, viewpoints, and fresh mountain air — perfect to recharge."
+  },
+  {
+    "name": "Sanchi",
+    "distance_km": 46,
+    "travel_cost": 80,
+    "avg_stay_cost": 600,
+    "category": "heritage",
+    "best_for": ["solo", "group"],
+    "attractions": ["Great Sanchi Stupa", "Archaeological Museum", "Udayagiri Caves", "Ashoka Pillar"],
+    "food_specialties": ["Poha", "Bhutta", "Jalebi", "Local Lassi"],
+    "summary": "A UNESCO World Heritage Site just 46 km from Bhopal — perfect for a budget day trip with rich history."
+  },
+  {
+    "name": "Mandu",
+    "distance_km": 290,
+    "travel_cost": 450,
+    "avg_stay_cost": 900,
+    "category": "heritage",
+    "best_for": ["couple", "group"],
+    "attractions": ["Jahaz Mahal", "Rani Roopmati Pavilion", "Hindola Mahal", "Hoshang Shah Tomb", "Baz Bahadur Palace"],
+    "food_specialties": ["Mandu Bread", "Kebabs", "Local Biryani", "Sheer Khurma"],
+    "summary": "Step back in time through forts, palaces, and centuries-old romance — the city of joy perched on a plateau."
+  },
+  {
+    "name": "Orchha",
+    "distance_km": 340,
+    "travel_cost": 550,
+    "avg_stay_cost": 1100,
+    "category": "heritage",
+    "best_for": ["solo", "couple"],
+    "attractions": ["Orchha Fort Complex", "Ram Raja Temple", "Chhatris", "Lakshmi Narayan Temple", "Phool Bagh"],
+    "food_specialties": ["Bundeli Thali", "Malpua", "Rabri", "Aloo Tikki"],
+    "summary": "A hidden gem with stunning Bundela architecture, riverside cenotaphs, and a town frozen in Rajput glory."
+  },
+  {
+    "name": "Omkareshwar",
+    "distance_km": 260,
+    "travel_cost": 400,
+    "avg_stay_cost": 600,
+    "category": "religious",
+    "best_for": ["solo", "group"],
+    "attractions": ["Omkareshwar Jyotirlinga Temple", "Mamleshwar Temple", "Narmada Parikrama Ghats", "Siddhanath Temple"],
+    "food_specialties": ["Poha", "Dal Bafla", "Bhajias", "Shrikhand"],
+    "summary": "A sacred island shaped like the Om symbol — serene Narmada ghats and powerful Jyotirlinga energy."
+  },
+  {
+    "name": "Jabalpur",
+    "distance_km": 320,
+    "travel_cost": 500,
+    "avg_stay_cost": 1000,
+    "category": "nature",
+    "best_for": ["group", "solo"],
+    "attractions": ["Marble Rocks Bhedaghat", "Dhuandhar Falls", "Madan Mahal Fort", "Rani Durgavati Museum", "Bargi Dam"],
+    "food_specialties": ["Tilgul", "Jalebi", "Paan", "Biryani"],
+    "summary": "Stunning marble canyon, thundering waterfalls, and a vibrant city with great street food — a must-visit."
+  },
+  {
+    "name": "Gwalior",
+    "distance_km": 420,
+    "travel_cost": 650,
+    "avg_stay_cost": 1200,
+    "category": "heritage",
+    "best_for": ["group", "solo"],
+    "attractions": ["Gwalior Fort", "Jai Vilas Palace Museum", "Sas Bahu Temple", "Tansen's Tomb", "Gujari Mahal"],
+    "food_specialties": ["Gajak", "Til Patti", "Bedai Sabzi", "Mawa Bati"],
+    "summary": "A majestic fort city with opulent palaces, Mughal-era tombs, and the legendary Tansen music heritage."
+  },
+  {
+    "name": "Amarkantak",
+    "distance_km": 430,
+    "travel_cost": 680,
+    "avg_stay_cost": 700,
+    "category": "nature",
+    "best_for": ["solo", "group"],
+    "attractions": ["Narmada Udgam Temple", "Kapildhara Falls", "Sarvamangala Temple", "Ancient Kalachuri Temples"],
+    "food_specialties": ["Local Tribal Food", "Mahua Sweets", "Forest Honey Products"],
+    "summary": "The sacred origin of the Narmada river — tribal culture, ancient temples, and untouched forest beauty."
+  },
+  {
+    "name": "Chitrakoot",
+    "distance_km": 280,
+    "travel_cost": 420,
+    "avg_stay_cost": 650,
+    "category": "religious",
+    "best_for": ["solo", "group"],
+    "attractions": ["Ramghat", "Kamadgiri Parikrama", "Hanuman Dhara", "Gupt Godavari Caves", "Sati Anusuiya Ashram"],
+    "food_specialties": ["Puri Sabzi", "Halwa", "Lassi", "Bundi Ladoo"],
+    "summary": "Where Lord Ram spent 11 of his 14 exile years — tranquil ghats, dense forests, and deep spiritual energy."
+  },
+  {
+    "name": "Indore",
+    "distance_km": 190,
+    "travel_cost": 300,
+    "avg_stay_cost": 900,
+    "category": "city",
+    "best_for": ["solo", "group", "couple"],
+    "attractions": ["Sarafa Night Bazaar", "Rajwada Palace", "Lal Baag Palace", "Khajrana Temple", "Patalpani Waterfall"],
+    "food_specialties": ["Poha-Jalebi", "Sabudana Khichdi", "Garadu Chaat", "Shikanji", "Bhutte Ka Kees"],
+    "summary": "India's cleanest city and food capital of MP — Sarafa's midnight street food is a bucket-list experience."
+  },
+  {
+    "name": "Chanderi",
+    "distance_km": 240,
+    "travel_cost": 380,
+    "avg_stay_cost": 700,
+    "category": "heritage",
+    "best_for": ["solo", "couple"],
+    "attractions": ["Chanderi Fort", "Badal Mahal Gate", "Koshak Mahal", "Shehzadi ka Roza", "Jama Masjid"],
+    "food_specialties": ["Chanderi Sweets", "Local Dal Bafla", "Mathri"],
+    "summary": "A weaver's paradise with a dramatic hilltop fort and exquisite Chanderi saree tradition — offbeat and beautiful."
+  },
+  {
+    "name": "Maheshwar",
+    "distance_km": 275,
+    "travel_cost": 430,
+    "avg_stay_cost": 800,
+    "category": "heritage",
+    "best_for": ["couple", "solo"],
+    "attractions": ["Maheshwar Fort & Ghat", "Narmada Ghats", "Sahastradhara Rapids", "Maheshwari Weaving Centre"],
+    "food_specialties": ["Poha", "Local Fish Curry", "Kadhi-Bafla", "Kesari Halwa"],
+    "summary": "A serene royal ghats town with handloom traditions, the Narmada flowing calmly, and stunning sunset views."
+  },
+  {
+    "name": "Pench National Park",
+    "distance_km": 350,
+    "travel_cost": 580,
+    "avg_stay_cost": 1500,
+    "category": "adventure",
+    "best_for": ["group"],
+    "attractions": ["Tiger Safari Zone", "Bird Watching Trail", "Jungle Night Walk", "Totladoh Dam", "Kipling Village"],
+    "food_specialties": ["Camp BBQ", "Bonfire Dinner", "Tribal Cuisine"],
+    "summary": "The real Jungle Book territory — spot tigers, leopards, and 200+ bird species in dense Satpura forests."
+  },
+  {
+    "name": "Dhar",
+    "distance_km": 260,
+    "travel_cost": 400,
+    "avg_stay_cost": 700,
+    "category": "heritage",
+    "best_for": ["solo", "group"],
+    "attractions": ["Dhar Fort", "Lat Masjid (Iron Pillar)", "Bhojshala Temple", "Maa Bagli Bhavani Temple"],
+    "food_specialties": ["Dal Bafla", "Poha Namkeen", "Lassi"],
+    "summary": "An underrated heritage town with the mysterious Iron Pillar, Bhoja era temples, and local food culture."
+  },
+  {
+    "name": "Hoshangabad",
+    "distance_km": 70,
+    "travel_cost": 120,
+    "avg_stay_cost": 700,
+    "category": "nature",
+    "best_for": ["solo", "group"],
+    "attractions": ["Sethaniya Ghat", "Narmada River Beach", "Adamgarh Hill", "Panchmarhi Base Camp"],
+    "food_specialties": ["Fish Curry", "Poha", "Tilgul Sweets"],
+    "summary": "A quiet riverside town just 70 km away — beautiful Narmada ghats and the gateway to Pachmarhi hills."
+  },
+  {
+    "name": "Raisen",
+    "distance_km": 45,
+    "travel_cost": 80,
+    "avg_stay_cost": 600,
+    "category": "heritage",
+    "best_for": ["solo", "group"],
+    "attractions": ["Raisen Fort", "Bhimbetka Rock Shelters", "Bhojpur Shiva Temple", "Somnath Temple"],
+    "food_specialties": ["Poha", "Dal Bafla", "Local Sweets"],
+    "summary": "Prehistoric cave paintings at Bhimbetka + a giant medieval fort — all within 45 km of Bhopal. Best day trip."
+  },
+  {
+    "name": "Barwaha",
+    "distance_km": 210,
+    "travel_cost": 320,
+    "avg_stay_cost": 650,
+    "category": "nature",
+    "best_for": ["solo", "couple"],
+    "attractions": ["Narmada Ghats", "Boat Rides", "Mandhata Island View", "Suklatirth"],
+    "food_specialties": ["River Fish Fry", "Poha", "Jalebi"],
+    "summary": "A hidden Narmada riverside town with peaceful ghats, fresh fish, and no tourist crowds — pure serenity."
+  },
+  {
+    "name": "Mandla",
+    "distance_km": 370,
+    "travel_cost": 600,
+    "avg_stay_cost": 900,
+    "category": "adventure",
+    "best_for": ["group", "solo"],
+    "attractions": ["Kanha National Park Day Trip", "Narmada Origin Trail", "Ramnagar Fort", "Gond Tribal Village"],
+    "food_specialties": ["Tribal Mahua Dishes", "Bamboo Rice", "Forest Produce"],
+    "summary": "Gateway to Kanha with deep tribal culture, dense forests, and the majestic Narmada flowing through."
+  },
+  {
+    "name": "Sehore",
+    "distance_km": 38,
+    "travel_cost": 60,
+    "avg_stay_cost": 600,
+    "category": "religious",
+    "best_for": ["solo", "group"],
+    "attractions": ["Salkanpur Mata Temple", "Bhojpur Temple", "Budhni Adventure Camp", "Narmada Banks"],
+    "food_specialties": ["Poha", "Local Thali", "Shakkar Pare"],
+    "summary": "Closest getaway from Bhopal — the hilltop Salkanpur temple, Bhojpur Shiva, and adventure camps await."
+  }
+]
