@@ -1,15 +1,16 @@
 import { useState, useEffect, useRef } from "react";
+import { generateBookingLinks } from "./utils/bookingLinks";
 
 /* ─── INDIA CITIES DATABASE ─────────────────────────────────────────── */
 const INDIA_CITIES = [
-  "Agra","Ahmedabad","Ajmer","Allahabad","Amritsar","Aurangabad","Bengaluru","Bhopal",
-  "Bhubaneswar","Chandigarh","Chennai","Coimbatore","Dehradun","Delhi","Dharamshala",
-  "Gangtok","Goa","Gwalior","Hampi","Haridwar","Hyderabad","Indore","Jaipur","Jabalpur",
-  "Jaisalmer","Jammu","Jodhpur","Kochi","Kodaikanal","Kolkata","Kovalam","Kullu","Leh",
-  "Lucknow","Ludhiana","Madurai","Manali","Mathura","Mumbai","Munnar","Mussoorie","Mysuru",
-  "Nagpur","Nainital","Nashik","Ooty","Orchha","Pachmarhi","Patna","Pondicherry","Pune",
-  "Pushkar","Raipur","Rajkot","Ranchi","Rishikesh","Sanchi","Shimla","Srinagar","Surat",
-  "Tirupati","Udaipur","Ujjain","Vadodara","Varanasi","Vijayawada","Visakhapatnam","Vrindavan"
+  "Agra", "Ahmedabad", "Ajmer", "Allahabad", "Amritsar", "Aurangabad", "Bengaluru", "Bhopal",
+  "Bhubaneswar", "Chandigarh", "Chennai", "Coimbatore", "Dehradun", "Delhi", "Dharamshala",
+  "Gangtok", "Goa", "Gwalior", "Hampi", "Haridwar", "Hyderabad", "Indore", "Jaipur", "Jabalpur",
+  "Jaisalmer", "Jammu", "Jodhpur", "Kochi", "Kodaikanal", "Kolkata", "Kovalam", "Kullu", "Leh",
+  "Lucknow", "Ludhiana", "Madurai", "Manali", "Mathura", "Mumbai", "Munnar", "Mussoorie", "Mysuru",
+  "Nagpur", "Nainital", "Nashik", "Ooty", "Orchha", "Pachmarhi", "Patna", "Pondicherry", "Pune",
+  "Pushkar", "Raipur", "Rajkot", "Ranchi", "Rishikesh", "Sanchi", "Shimla", "Srinagar", "Surat",
+  "Tirupati", "Udaipur", "Ujjain", "Vadodara", "Varanasi", "Vijayawada", "Visakhapatnam", "Vrindavan"
 ];
 
 /* ─── ATTRACTIONS DATABASE per city ─────────────────────────────────── */
@@ -19,36 +20,36 @@ const CITY_DATA = {
     food: ["Local Thali", "Street Chaat", "Regional Sweet", "Famous Snack"],
     summary: "A vibrant destination packed with culture, history, and incredible local flavours."
   },
-  Agra:       { category:"heritage", attractions:["Taj Mahal","Agra Fort","Fatehpur Sikri","Mehtab Bagh","Itimad-ud-Daulah"], food:["Petha","Dal Moth","Bedai Sabzi","Mughlai Biryani"], summary:"Home to the eternal Taj Mahal — a bucket-list destination with Mughal grandeur at every corner." },
-  Jaipur:     { category:"heritage", attractions:["Amber Fort","Hawa Mahal","City Palace","Jantar Mantar","Nahargarh Fort"], food:["Dal Baati Churma","Ghewar","Laal Maas","Pyaaz Kachori"], summary:"The Pink City glows with royal forts, vibrant bazaars, and Rajasthani cuisine that's unforgettable." },
-  Goa:        { category:"nature",   attractions:["Baga Beach","Old Goa Churches","Dudhsagar Falls","Anjuna Flea Market","Fort Aguada"], food:["Fish Curry Rice","Bebinca","Pork Vindaloo","Feni"], summary:"Sun, sea, seafood — Goa's beaches, Portuguese heritage and vibrant nightlife make it irresistible." },
-  Manali:     { category:"adventure",attractions:["Solang Valley","Rohtang Pass","Hidimba Temple","Old Manali","Beas River Rafting"], food:["Siddu","Trout Fish","Momos","Chha Gosht"], summary:"Snow-capped peaks, river rafting, and Himalayan cafes — Manali is every student's dream escape." },
-  Varanasi:   { category:"religious", attractions:["Dashashwamedh Ghat","Kashi Vishwanath Temple","Sarnath","Ganga Aarti","Manikarnika Ghat"], food:["Banarasi Paan","Kachori Sabzi","Lassi","Malaiyo"], summary:"India's spiritual capital — the Ganga Aarti at dusk will change how you see the world." },
-  Udaipur:    { category:"heritage", attractions:["City Palace","Lake Pichola","Jag Mandir","Monsoon Palace","Fateh Sagar Lake"], food:["Dal Baati Churma","Mawa Kachori","Laal Maas","Raab"], summary:"The City of Lakes — every view is a painting, every meal a royal feast." },
-  Rishikesh:  { category:"adventure",attractions:["Lakshman Jhula","River Rafting","Neer Garh Waterfall","Beatles Ashram","Triveni Ghat"], food:["Aloo Puri","Chole Bhature","Rhododendron Juice","Herbal Tea"], summary:"The yoga and adventure capital — rafting, bungee jumping, and spiritual vibes all in one place." },
-  Shimla:     { category:"nature",   attractions:["Mall Road","Jakhu Temple","Christ Church","Kufri","Chadwick Falls"], food:["Sidu","Babru","Chana Madra","Kullu Trout"], summary:"Colonial charm meets Himalayan beauty — Mall Road strolls and snow peaks are pure magic." },
-  Leh:        { category:"adventure",attractions:["Pangong Lake","Nubra Valley","Khardung La","Shanti Stupa","Hemis Monastery"], food:["Thukpa","Skyu","Butter Tea","Momos"], summary:"The crown of India — surreal landscapes, ancient monasteries, and the world's highest motorable roads." },
-  Hampi:      { category:"heritage", attractions:["Virupaksha Temple","Vittala Temple","Hampi Bazaar","Matanga Hill","Lotus Mahal"], food:["Holige","Bisi Bele Bath","Coconut Chutney","Jolada Rotti"], summary:"A UNESCO World Heritage Site — boulder-strewn ruins of the Vijayanagara Empire frozen in time." },
-  Munnar:     { category:"nature",   attractions:["Tea Estates","Eravikulam National Park","Mattupetty Dam","Anamudi Peak","Photo Point"], food:["Kerala Sadhya","Appam Stew","Beef Fry","Sulaimani Tea"], summary:"Rolling green tea estates, misty peaks, and cool mountain air — the perfect digital detox." },
-  Darjeeling: { category:"nature",   attractions:["Tiger Hill Sunrise","Batasia Loop","Tea Gardens","Himalayan Railway","Peace Pagoda"], food:["Darjeeling Tea","Momos","Thukpa","Sel Roti"], summary:"Where the sun rises behind Kanchenjunga — tea gardens, toy trains, and cloud-kissed peaks." },
-  Pondicherry:{ category:"city",     attractions:["French Quarter","Auroville","Promenade Beach","Sri Aurobindo Ashram","Paradise Beach"], food:["Crepes","Baguette","Bouillabaisse","Filter Coffee"], summary:"A French-Indian fusion town with café culture, spiritual vibes, and gorgeous colonial streets." },
-  Pushkar:    { category:"religious", attractions:["Brahma Temple","Pushkar Lake","Savitri Temple","Camel Fair Ground","Varaha Temple"], food:["Malpua","Paneer Tikka","Lassi","Rabri"], summary:"Home to the world's only Brahma temple — a holy lake town with a magical desert sunset." },
-  Amritsar:   { category:"religious", attractions:["Golden Temple","Jallianwala Bagh","Wagah Border","Durgiana Temple","Gobindgarh Fort"], food:["Amritsari Kulcha","Sarson Da Saag","Jalebi","Lassi"], summary:"The spiritual heart of Punjab — the Golden Temple's reflection at night is worth every rupee." },
-  Ooty:       { category:"nature",   attractions:["Ooty Lake","Botanical Gardens","Nilgiri Mountain Railway","Doddabetta Peak","Rose Garden"], food:["Nilgiri Tea","Varkey","Home-made Chocolate","Ooty Fudge"], summary:"The Queen of Hill Stations — toy train rides, eucalyptus forests, and homemade chocolate shops." },
-  Kochi:      { category:"city",     attractions:["Chinese Fishing Nets","Fort Kochi","Mattancherry Palace","Kathakali Show","Marine Drive"], food:["Kerala Fish Curry","Appam","Prawn Moilee","Banana Chips"], summary:"A spice-scented port city where Chinese nets meet colonial churches and backwater canals." },
-  Delhi:      { category:"city",     attractions:["Red Fort","India Gate","Qutub Minar","Chandni Chowk","Lotus Temple"], food:["Chole Bhature","Butter Chicken","Paranthas","Golgappa"], summary:"India's capital — 1,000 years of history in every lane, and street food that rivals any restaurant." },
-  Mumbai:     { category:"city",     attractions:["Gateway of India","Marine Drive","Elephanta Caves","Dharavi","Chhatrapati Shivaji Terminus"], food:["Vada Pav","Pav Bhaji","Bombil Fry","Cutting Chai"], summary:"The city that never sleeps — Bollywood dreams, colonial grandeur, and the world's best street food." },
-  Kolkata:    { category:"city",     attractions:["Victoria Memorial","Howrah Bridge","Park Street","Dakshineswar Temple","Indian Museum"], food:["Rasgulla","Kathi Roll","Mishti Doi","Hilsa Fish"], summary:"The city of joy — colonial grandeur, literary cafés, Durga Puja fervour, and iconic sweets." },
-  Bengaluru:  { category:"city",     attractions:["Lalbagh Garden","Cubbon Park","Tipu Sultan Palace","UB City Mall","ISKCON Temple"], food:["Masala Dosa","Rava Idli","Filter Coffee","Bisi Bele Bath"], summary:"The garden city turned startup hub — craft beer, climate comfort, and South India's best dosas." },
-  Hyderabad:  { category:"city",     attractions:["Charminar","Golconda Fort","Ramoji Film City","Hussain Sagar","Salar Jung Museum"], food:["Hyderabadi Biryani","Haleem","Qubani ka Meetha","Mirchi ka Salan"], summary:"Nizam's legacy lives in Charminar and the world-famous dum biryani — a royal city at budget prices." },
-  Mysuru:     { category:"heritage", attractions:["Mysore Palace","Chamundi Hills","Brindavan Gardens","Zoo","Somnathpur Temple"], food:["Mysore Pak","Masala Dosa","Neer Dosa","Obbattu"], summary:"The city of palaces — Mysore Palace illuminated on Sundays is one of India's greatest sights." },
-  Jaisalmer:  { category:"adventure",attractions:["Golden Fort","Sam Sand Dunes","Patwon Ki Haveli","Gadisar Lake","Kuldhara Village"], food:["Ker Sangri","Dal Baati","Ghotua Ladoo","Murabba"], summary:"The Golden City rising from the Thar desert — camel safaris, starlit dunes, and haveli magic." },
-  Dharamshala:{ category:"nature",   attractions:["McLeod Ganj","Namgyal Monastery","Bhagsu Waterfall","Triund Trek","HPCA Stadium"], food:["Momos","Thukpa","Tibetan Bread","Masala Chai"], summary:"The little Lhasa — Tibetan culture, Himalayan treks, and the Dalai Lama's serene presence." },
-  Bhopal:     { category:"city",     attractions:["Upper Lake","Sanchi Stupa Day Trip","Bhojpur Temple","Van Vihar","Tribal Museum"], food:["Bhutte Ka Kees","Poha Jalebi","Dal Bafla","Shikanji"], summary:"The City of Lakes — peaceful upper lake, heritage sites, and Madhya Pradesh's warm hospitality." },
-  Chennai:    { category:"city",     attractions:["Marina Beach","Kapaleeshwarar Temple","Fort St. George","Mahabalipuram","DakshinaChitra"], food:["Filter Coffee","Chettinad Curry","Idli Sambar","Pongal"], summary:"The gateway to South India — classical dance, temple architecture, and the longest urban beach." },
-  Pune:       { category:"city",     attractions:["Shaniwar Wada","Aga Khan Palace","Sinhagad Fort","Osho Ashram","Pataleshwar Caves"], food:["Misal Pav","Puran Poli","Bhakarwadi","Mastani"], summary:"Oxford of the East meets the food capital of Maharashtra — young, vibrant and endlessly energetic." },
-  Indore:     { category:"city",     attractions:["Sarafa Night Bazaar","Rajwada Palace","Lal Bagh Palace","Khajrana Temple","Patalpani"], food:["Poha Jalebi","Garadu","Bhutte Ka Kees","Shikanji"], summary:"India's cleanest city and food capital — Sarafa's midnight street food is a bucket-list experience." },
-  Lucknow:    { category:"city",     attractions:["Bara Imambara","Rumi Darwaza","Hazratganj","British Residency","Chota Imambara"], food:["Tunday Kebabs","Biryani","Sheermal","Malai Paan"], summary:"The city of Nawabs — tehzeeb, tundey kebabs, and living Mughal architecture in every lane." },
+  Agra: { category: "heritage", attractions: ["Taj Mahal", "Agra Fort", "Fatehpur Sikri", "Mehtab Bagh", "Itimad-ud-Daulah"], food: ["Petha", "Dal Moth", "Bedai Sabzi", "Mughlai Biryani"], summary: "Home to the eternal Taj Mahal — a bucket-list destination with Mughal grandeur at every corner." },
+  Jaipur: { category: "heritage", attractions: ["Amber Fort", "Hawa Mahal", "City Palace", "Jantar Mantar", "Nahargarh Fort"], food: ["Dal Baati Churma", "Ghewar", "Laal Maas", "Pyaaz Kachori"], summary: "The Pink City glows with royal forts, vibrant bazaars, and Rajasthani cuisine that's unforgettable." },
+  Goa: { category: "nature", attractions: ["Baga Beach", "Old Goa Churches", "Dudhsagar Falls", "Anjuna Flea Market", "Fort Aguada"], food: ["Fish Curry Rice", "Bebinca", "Pork Vindaloo", "Feni"], summary: "Sun, sea, seafood — Goa's beaches, Portuguese heritage and vibrant nightlife make it irresistible." },
+  Manali: { category: "adventure", attractions: ["Solang Valley", "Rohtang Pass", "Hidimba Temple", "Old Manali", "Beas River Rafting"], food: ["Siddu", "Trout Fish", "Momos", "Chha Gosht"], summary: "Snow-capped peaks, river rafting, and Himalayan cafes — Manali is every student's dream escape." },
+  Varanasi: { category: "religious", attractions: ["Dashashwamedh Ghat", "Kashi Vishwanath Temple", "Sarnath", "Ganga Aarti", "Manikarnika Ghat"], food: ["Banarasi Paan", "Kachori Sabzi", "Lassi", "Malaiyo"], summary: "India's spiritual capital — the Ganga Aarti at dusk will change how you see the world." },
+  Udaipur: { category: "heritage", attractions: ["City Palace", "Lake Pichola", "Jag Mandir", "Monsoon Palace", "Fateh Sagar Lake"], food: ["Dal Baati Churma", "Mawa Kachori", "Laal Maas", "Raab"], summary: "The City of Lakes — every view is a painting, every meal a royal feast." },
+  Rishikesh: { category: "adventure", attractions: ["Lakshman Jhula", "River Rafting", "Neer Garh Waterfall", "Beatles Ashram", "Triveni Ghat"], food: ["Aloo Puri", "Chole Bhature", "Rhododendron Juice", "Herbal Tea"], summary: "The yoga and adventure capital — rafting, bungee jumping, and spiritual vibes all in one place." },
+  Shimla: { category: "nature", attractions: ["Mall Road", "Jakhu Temple", "Christ Church", "Kufri", "Chadwick Falls"], food: ["Sidu", "Babru", "Chana Madra", "Kullu Trout"], summary: "Colonial charm meets Himalayan beauty — Mall Road strolls and snow peaks are pure magic." },
+  Leh: { category: "adventure", attractions: ["Pangong Lake", "Nubra Valley", "Khardung La", "Shanti Stupa", "Hemis Monastery"], food: ["Thukpa", "Skyu", "Butter Tea", "Momos"], summary: "The crown of India — surreal landscapes, ancient monasteries, and the world's highest motorable roads." },
+  Hampi: { category: "heritage", attractions: ["Virupaksha Temple", "Vittala Temple", "Hampi Bazaar", "Matanga Hill", "Lotus Mahal"], food: ["Holige", "Bisi Bele Bath", "Coconut Chutney", "Jolada Rotti"], summary: "A UNESCO World Heritage Site — boulder-strewn ruins of the Vijayanagara Empire frozen in time." },
+  Munnar: { category: "nature", attractions: ["Tea Estates", "Eravikulam National Park", "Mattupetty Dam", "Anamudi Peak", "Photo Point"], food: ["Kerala Sadhya", "Appam Stew", "Beef Fry", "Sulaimani Tea"], summary: "Rolling green tea estates, misty peaks, and cool mountain air — the perfect digital detox." },
+  Darjeeling: { category: "nature", attractions: ["Tiger Hill Sunrise", "Batasia Loop", "Tea Gardens", "Himalayan Railway", "Peace Pagoda"], food: ["Darjeeling Tea", "Momos", "Thukpa", "Sel Roti"], summary: "Where the sun rises behind Kanchenjunga — tea gardens, toy trains, and cloud-kissed peaks." },
+  Pondicherry: { category: "city", attractions: ["French Quarter", "Auroville", "Promenade Beach", "Sri Aurobindo Ashram", "Paradise Beach"], food: ["Crepes", "Baguette", "Bouillabaisse", "Filter Coffee"], summary: "A French-Indian fusion town with café culture, spiritual vibes, and gorgeous colonial streets." },
+  Pushkar: { category: "religious", attractions: ["Brahma Temple", "Pushkar Lake", "Savitri Temple", "Camel Fair Ground", "Varaha Temple"], food: ["Malpua", "Paneer Tikka", "Lassi", "Rabri"], summary: "Home to the world's only Brahma temple — a holy lake town with a magical desert sunset." },
+  Amritsar: { category: "religious", attractions: ["Golden Temple", "Jallianwala Bagh", "Wagah Border", "Durgiana Temple", "Gobindgarh Fort"], food: ["Amritsari Kulcha", "Sarson Da Saag", "Jalebi", "Lassi"], summary: "The spiritual heart of Punjab — the Golden Temple's reflection at night is worth every rupee." },
+  Ooty: { category: "nature", attractions: ["Ooty Lake", "Botanical Gardens", "Nilgiri Mountain Railway", "Doddabetta Peak", "Rose Garden"], food: ["Nilgiri Tea", "Varkey", "Home-made Chocolate", "Ooty Fudge"], summary: "The Queen of Hill Stations — toy train rides, eucalyptus forests, and homemade chocolate shops." },
+  Kochi: { category: "city", attractions: ["Chinese Fishing Nets", "Fort Kochi", "Mattancherry Palace", "Kathakali Show", "Marine Drive"], food: ["Kerala Fish Curry", "Appam", "Prawn Moilee", "Banana Chips"], summary: "A spice-scented port city where Chinese nets meet colonial churches and backwater canals." },
+  Delhi: { category: "city", attractions: ["Red Fort", "India Gate", "Qutub Minar", "Chandni Chowk", "Lotus Temple"], food: ["Chole Bhature", "Butter Chicken", "Paranthas", "Golgappa"], summary: "India's capital — 1,000 years of history in every lane, and street food that rivals any restaurant." },
+  Mumbai: { category: "city", attractions: ["Gateway of India", "Marine Drive", "Elephanta Caves", "Dharavi", "Chhatrapati Shivaji Terminus"], food: ["Vada Pav", "Pav Bhaji", "Bombil Fry", "Cutting Chai"], summary: "The city that never sleeps — Bollywood dreams, colonial grandeur, and the world's best street food." },
+  Kolkata: { category: "city", attractions: ["Victoria Memorial", "Howrah Bridge", "Park Street", "Dakshineswar Temple", "Indian Museum"], food: ["Rasgulla", "Kathi Roll", "Mishti Doi", "Hilsa Fish"], summary: "The city of joy — colonial grandeur, literary cafés, Durga Puja fervour, and iconic sweets." },
+  Bengaluru: { category: "city", attractions: ["Lalbagh Garden", "Cubbon Park", "Tipu Sultan Palace", "UB City Mall", "ISKCON Temple"], food: ["Masala Dosa", "Rava Idli", "Filter Coffee", "Bisi Bele Bath"], summary: "The garden city turned startup hub — craft beer, climate comfort, and South India's best dosas." },
+  Hyderabad: { category: "city", attractions: ["Charminar", "Golconda Fort", "Ramoji Film City", "Hussain Sagar", "Salar Jung Museum"], food: ["Hyderabadi Biryani", "Haleem", "Qubani ka Meetha", "Mirchi ka Salan"], summary: "Nizam's legacy lives in Charminar and the world-famous dum biryani — a royal city at budget prices." },
+  Mysuru: { category: "heritage", attractions: ["Mysore Palace", "Chamundi Hills", "Brindavan Gardens", "Zoo", "Somnathpur Temple"], food: ["Mysore Pak", "Masala Dosa", "Neer Dosa", "Obbattu"], summary: "The city of palaces — Mysore Palace illuminated on Sundays is one of India's greatest sights." },
+  Jaisalmer: { category: "adventure", attractions: ["Golden Fort", "Sam Sand Dunes", "Patwon Ki Haveli", "Gadisar Lake", "Kuldhara Village"], food: ["Ker Sangri", "Dal Baati", "Ghotua Ladoo", "Murabba"], summary: "The Golden City rising from the Thar desert — camel safaris, starlit dunes, and haveli magic." },
+  Dharamshala: { category: "nature", attractions: ["McLeod Ganj", "Namgyal Monastery", "Bhagsu Waterfall", "Triund Trek", "HPCA Stadium"], food: ["Momos", "Thukpa", "Tibetan Bread", "Masala Chai"], summary: "The little Lhasa — Tibetan culture, Himalayan treks, and the Dalai Lama's serene presence." },
+  Bhopal: { category: "city", attractions: ["Upper Lake", "Sanchi Stupa Day Trip", "Bhojpur Temple", "Van Vihar", "Tribal Museum"], food: ["Bhutte Ka Kees", "Poha Jalebi", "Dal Bafla", "Shikanji"], summary: "The City of Lakes — peaceful upper lake, heritage sites, and Madhya Pradesh's warm hospitality." },
+  Chennai: { category: "city", attractions: ["Marina Beach", "Kapaleeshwarar Temple", "Fort St. George", "Mahabalipuram", "DakshinaChitra"], food: ["Filter Coffee", "Chettinad Curry", "Idli Sambar", "Pongal"], summary: "The gateway to South India — classical dance, temple architecture, and the longest urban beach." },
+  Pune: { category: "city", attractions: ["Shaniwar Wada", "Aga Khan Palace", "Sinhagad Fort", "Osho Ashram", "Pataleshwar Caves"], food: ["Misal Pav", "Puran Poli", "Bhakarwadi", "Mastani"], summary: "Oxford of the East meets the food capital of Maharashtra — young, vibrant and endlessly energetic." },
+  Indore: { category: "city", attractions: ["Sarafa Night Bazaar", "Rajwada Palace", "Lal Bagh Palace", "Khajrana Temple", "Patalpani"], food: ["Poha Jalebi", "Garadu", "Bhutte Ka Kees", "Shikanji"], summary: "India's cleanest city and food capital — Sarafa's midnight street food is a bucket-list experience." },
+  Lucknow: { category: "city", attractions: ["Bara Imambara", "Rumi Darwaza", "Hazratganj", "British Residency", "Chota Imambara"], food: ["Tunday Kebabs", "Biryani", "Sheermal", "Malai Paan"], summary: "The city of Nawabs — tehzeeb, tundey kebabs, and living Mughal architecture in every lane." },
 };
 
 /* ─── TRAVEL COST ESTIMATOR ─────────────────────────────────────────── */
@@ -88,10 +89,10 @@ function generateTrips(from, to, budget, duration, interests) {
   // Build 4-5 trip variants (budget, mid, comfortable, premium, offbeat)
   const variants = [
     { label: "Budget Pick", stayMult: 0.7, foodMult: 0.7, color: "#16A34A", emoji: "💚" },
-    { label: "Best Value",  stayMult: 1.0, foodMult: 1.0, color: "#2563EB", emoji: "⭐", badge: true },
+    { label: "Best Value", stayMult: 1.0, foodMult: 1.0, color: "#2563EB", emoji: "⭐", badge: true },
     { label: "Comfortable", stayMult: 1.3, foodMult: 1.2, color: "#7C3AED", emoji: "💜" },
-    { label: "Local Vibe",  stayMult: 0.85, foodMult: 1.4, color: "#D97706", emoji: "🧡" },
-    { label: "Explorer",    stayMult: 1.15, foodMult: 0.9, color: "#DC2626", emoji: "❤️" },
+    { label: "Local Vibe", stayMult: 0.85, foodMult: 1.4, color: "#D97706", emoji: "🧡" },
+    { label: "Explorer", stayMult: 1.15, foodMult: 0.9, color: "#DC2626", emoji: "❤️" },
   ];
 
   return variants.map(({ label, stayMult, foodMult, color, emoji, badge }) => {
@@ -104,8 +105,8 @@ function generateTrips(from, to, budget, duration, interests) {
     const shuffledAttractions = [...cityInfo.attractions].sort(() => Math.random() - 0.5);
     const shuffledFood = [...cityInfo.food];
 
-    const timeSlots = [["6:00 AM","8:30 AM","10:30 AM","1:00 PM","3:30 PM","6:00 PM","8:00 PM"],
-                       ["7:00 AM","9:30 AM","11:30 AM","1:30 PM","4:00 PM","6:30 PM","8:30 PM"]];
+    const timeSlots = [["6:00 AM", "8:30 AM", "10:30 AM", "1:00 PM", "3:30 PM", "6:00 PM", "8:00 PM"],
+    ["7:00 AM", "9:30 AM", "11:30 AM", "1:30 PM", "4:00 PM", "6:30 PM", "8:30 PM"]];
     const itinerary = [];
     let actIdx = 0;
     const allActs = [
@@ -165,10 +166,18 @@ function CityInput({ label, placeholder, value, onChange, icon }) {
       <input
         value={value}
         onChange={e => handleInput(e.target.value)}
-        onFocus={() => value && setShow(true)}
         placeholder={placeholder}
         style={{ width: "100%", padding: "14px 16px", borderRadius: 12, border: "1.5px solid #E5E7EB", fontSize: 15, fontWeight: 500, fontFamily: "inherit", outline: "none", background: "#FAFAFA", transition: "border-color 0.2s, box-shadow 0.2s", color: "#111827" }}
-        onFocus2={e => { e.target.style.borderColor = "#6366F1"; e.target.style.boxShadow = "0 0 0 3px rgba(99,102,241,0.12)"; }}
+        onFocus={(e) => {
+          if (value) setShow(true);
+
+          e.target.style.borderColor = "#6366F1";
+          e.target.style.boxShadow = "0 0 0 3px rgba(99,102,241,0.12)";
+        }}
+        onBlur={(e) => {
+          e.target.style.borderColor = "#E5E7EB";
+          e.target.style.boxShadow = "";
+        }}
       />
       {show && filtered.length > 0 && (
         <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, background: "#fff", borderRadius: 12, border: "1px solid #E5E7EB", boxShadow: "0 12px 40px rgba(0,0,0,0.12)", zIndex: 100, overflow: "hidden" }}>
@@ -238,20 +247,21 @@ function ActivityRow({ act, isLast }) {
 
 /* ─── TRIP CARD ──────────────────────────────────────────────────────── */
 function TripCard({ trip, index }) {
+  const links = generateBookingLinks(trip.origin, trip.destination);
   const [expanded, setExpanded] = useState(false);
   const [activeDay, setActiveDay] = useState(0);
   const barColors = [trip.themeColor, "#10B981", "#F59E0B", "#6B7280"];
   const barLabels = ["Travel (Return)", "Stay", "Food", "Misc & Entry"];
   const barAmts = [trip.travel_cost, trip.stay_cost, trip.food_cost, trip.misc_cost];
-  const catLabels = { religious:"Religious", nature:"Nature", heritage:"Heritage", adventure:"Adventure", city:"City" };
+  const catLabels = { religious: "Religious", nature: "Nature", heritage: "Heritage", adventure: "Adventure", city: "City" };
 
   return (
     <div style={{
-      background: "#FFFFFF", borderRadius: 24, border: `1px solid #E9ECEF`, overflow: "hidden",
+      background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)", backdropFilter: "blur(10px)", borderRadius: 24, border: "1px solid rgba(0,0,0,0.05)", overflow: "hidden",
       boxShadow: "0 4px 24px rgba(0,0,0,0.06)", transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)",
       animation: `slideUp 0.5s ease ${index * 0.08}s both`,
     }}
-      onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 20px 60px rgba(0,0,0,0.11)"; }}
+      onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-6px) scale(1.01)"; e.currentTarget.style.boxShadow = "0 25px 80px rgba(0,0,0,0.12)"; }}
       onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.06)"; }}>
 
       {/* Color accent bar */}
@@ -271,14 +281,14 @@ function TripCard({ trip, index }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: 28, lineHeight: 1 }}>{trip.emoji}</span>
               <div>
-                <h2 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: "#0A0A0A", letterSpacing: "-0.8px", lineHeight: 1.1 }}>{trip.destination}</h2>
+                <h2 style={{ margin: 0, fontSize: 32, fontWeight: 900, color: "#0A0A0A", letterSpacing: "-1px", lineHeight: 1.1 }}>{trip.destination}</h2>
                 <p style={{ margin: "2px 0 0", fontSize: 13, color: "#6B7280", fontWeight: 500 }}>{trip.label} • from {trip.origin}</p>
               </div>
             </div>
           </div>
           <div style={{ textAlign: "right", background: "#F9FAFB", borderRadius: 16, padding: "14px 18px", minWidth: 140 }}>
             <p style={{ margin: "0 0 2px", fontSize: 11, color: "#9CA3AF", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Total Budget</p>
-            <p style={{ margin: 0, fontSize: 30, fontWeight: 900, color: "#0A0A0A", letterSpacing: "-1px", lineHeight: 1 }}>₹{trip.total_cost.toLocaleString("en-IN")}</p>
+            <p style={{ margin: 0, fontSize: 34, fontWeight: 900, background: "linear-gradient(135deg, #4F46E5, #7C3AED)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", letterSpacing: "-1px", lineHeight: 1 }}>₹{trip.total_cost.toLocaleString("en-IN")}</p>
             {trip.savings > 0
               ? <p style={{ margin: "4px 0 0", fontSize: 12, color: "#16A34A", fontWeight: 700 }}>✓ ₹{trip.savings.toLocaleString("en-IN")} under budget</p>
               : <p style={{ margin: "4px 0 0", fontSize: 12, color: "#DC2626", fontWeight: 600 }}>Slightly over budget</p>}
@@ -286,7 +296,32 @@ function TripCard({ trip, index }) {
         </div>
 
         {/* Summary */}
-        <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, margin: "0 0 18px", padding: "14px 16px", background: "#F9FAFB", borderRadius: 12, borderLeft: `3px solid ${trip.themeColor}` }}>{trip.summary}</p>
+        <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, margin: "0 0 18px", padding: "14px 16px", background: "linear-gradient(135deg, #f9fafb, #eef2ff)", borderRadius: 12, borderLeft: `3px solid ${trip.themeColor}` }}>{trip.summary}</p>
+        {/* WHY THIS TRIP */}
+        <div style={{
+          marginBottom: 18,
+          padding: "12px 14px",
+          background: "#ECFDF5",
+          border: "1px solid #BBF7D0",
+          borderRadius: 12
+        }}>
+          <p style={{
+            margin: 0,
+            fontSize: 13,
+            fontWeight: 600,
+            color: "#065F46"
+          }}>
+            💡 Perfect for{" "}
+            {trip.category === "nature" && "nature lovers"}
+            {trip.category === "adventure" && "adventure seekers"}
+            {trip.category === "heritage" && "history enthusiasts"}
+            {trip.category === "religious" && "spiritual travelers"}
+            {trip.category === "city" && "urban explorers"}
+            {" "}looking for a{" "}
+            {trip.total_cost < 5000 ? "budget-friendly" : trip.total_cost < 9000 ? "balanced" : "premium"}{" "}
+            {trip.itinerary.length <= 2 ? "quick getaway" : "multi-day experience"}.
+          </p>
+        </div>
 
         {/* Highlights + Food */}
         <div style={{ display: "flex", gap: 20, marginBottom: 22, flexWrap: "wrap" }}>
@@ -310,21 +345,25 @@ function TripCard({ trip, index }) {
           {barLabels.map((l, i) => <BudgetBar key={l} label={l} amount={barAmts[i]} total={trip.total_cost} color={barColors[i]} />)}
         </div>
 
+        <div style={{
+          height: 1,
+          background: "linear-gradient(to right, transparent, #E5E7EB, transparent)",
+          margin: "18px 0"
+        }} />
+
         {/* Booking */}
         <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
-          <a href="https://www.irctc.co.in" target="_blank" rel="noopener noreferrer"
-            style={{ flex: 1, minWidth: 110, textAlign: "center", padding: "12px 10px", background: "#0A0A0A", color: "#fff", borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700, letterSpacing: "0.02em" }}>
-            🚂 IRCTC Train
+          <a href={links.bus} target="_blank" rel="noopener noreferrer"
+            style={{ flex: 1, minWidth: 110, textAlign: "center", padding: "12px 10px", background: "#FFF7ED", color: "#C2410C", border: "1.5px solid #FED7AA", borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+            🚌 Bus
           </a>
-          <a href="https://www.makemytrip.com" target="_blank" rel="noopener noreferrer"
+
+          <a href={links.hotel} target="_blank" rel="noopener noreferrer"
             style={{ flex: 1, minWidth: 110, textAlign: "center", padding: "12px 10px", background: "#EEF2FF", color: "#4338CA", border: "1.5px solid #C7D2FE", borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
             🏨 Hotel
           </a>
-          <a href="https://www.redbus.in" target="_blank" rel="noopener noreferrer"
-            style={{ flex: 1, minWidth: 110, textAlign: "center", padding: "12px 10px", background: "#FFF7ED", color: "#C2410C", border: "1.5px solid #FED7AA", borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
-            🚌 RedBus
-          </a>
-          <a href={`https://www.makemytrip.com/flights/`} target="_blank" rel="noopener noreferrer"
+
+          <a href={links.flight} target="_blank" rel="noopener noreferrer"
             style={{ flex: 1, minWidth: 110, textAlign: "center", padding: "12px 10px", background: "#F0FDF4", color: "#15803D", border: "1.5px solid #BBF7D0", borderRadius: 12, textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
             ✈️ Flight
           </a>
@@ -342,28 +381,68 @@ function TripCard({ trip, index }) {
       </button>
 
       {/* Itinerary */}
-      {expanded && (
+      <div
+        style={{
+          maxHeight: expanded ? "1000px" : "0px",
+          overflow: "hidden",
+          transition: "all 0.5s ease",
+          opacity: expanded ? 1 : 0
+        }}
+      >
         <div style={{ padding: "0 28px 28px" }}>
+
           {/* Day Tabs */}
           <div style={{ display: "flex", gap: 8, margin: "16px 0 20px", flexWrap: "wrap" }}>
             {trip.itinerary.map((day, i) => (
-              <button key={i} onClick={() => setActiveDay(i)}
-                style={{ padding: "9px 16px", borderRadius: 10, cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, transition: "all 0.2s",
+              <button
+                key={i}
+                onClick={() => setActiveDay(i)}
+                onMouseEnter={e => {
+                  if (activeDay !== i) e.currentTarget.style.background = "#E5E7EB";
+                }}
+                onMouseLeave={e => {
+                  if (activeDay !== i) e.currentTarget.style.background = "#F3F4F6";
+                }}
+                style={{
+                  padding: "9px 16px",
+                  borderRadius: 10,
+                  cursor: "pointer",
+                  fontFamily: "inherit",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  transition: "all 0.2s",
                   background: activeDay === i ? trip.themeColor : "#F3F4F6",
                   color: activeDay === i ? "#fff" : "#6B7280",
-                  border: activeDay === i ? `2px solid ${trip.themeColor}` : "2px solid transparent" }}>
+                  border: activeDay === i ? `2px solid ${trip.themeColor}` : "2px solid transparent"
+                }}
+              >
                 Day {day.day}
               </button>
             ))}
           </div>
-          <div style={{ background: "#F9FAFB", borderRadius: 14, padding: "16px 18px", marginBottom: 8, borderLeft: `3px solid ${trip.themeColor}` }}>
-            <p style={{ margin: "0 0 14px", fontWeight: 700, color: "#111827", fontSize: 15 }}>{trip.itinerary[activeDay]?.title}</p>
+
+          {/* Activities */}
+          <div
+            style={{
+              background: "#F9FAFB",
+              borderRadius: 14,
+              padding: "16px 18px",
+              marginBottom: 8,
+              borderLeft: `3px solid ${trip.themeColor}`,
+              animation: "fadeIn 0.3s ease"
+            }}
+          >
+            <p style={{ margin: "0 0 14px", fontWeight: 700, color: "#111827", fontSize: 15 }}>
+              {trip.itinerary[activeDay]?.title}
+            </p>
+
             {trip.itinerary[activeDay]?.activities.map((act, i, arr) => (
               <ActivityRow key={i} act={act} isLast={i === arr.length - 1} />
             ))}
           </div>
+
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -439,7 +518,7 @@ function HowItWorks() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 28 }}>
           {steps.map(({ icon, title, desc }, i) => (
-            <div key={i} style={{ background: "#F9FAFB", borderRadius: 20, padding: "28px 24px", border: "1px solid #F3F4F6", position: "relative" }}>
+            <div key={i} style={{ background: "linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #fdf2f8 100%)", borderRadius: 20, padding: "28px 24px", border: "1px solid #F3F4F6", position: "relative" }}>
               <div style={{ width: 52, height: 52, borderRadius: 16, background: "#fff", border: "1px solid #E5E7EB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 16, boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}>{icon}</div>
               <div style={{ position: "absolute", top: 24, right: 24, fontSize: 48, fontWeight: 900, color: "#F3F4F6", lineHeight: 1 }}>{i + 1}</div>
               <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 700, color: "#0A0A0A" }}>{title}</h3>
@@ -514,14 +593,29 @@ export default function App() {
 
   const handleGenerate = async () => {
     if (!from.trim()) { setError("Please enter your starting city."); return; }
-    if (!to.trim())   { setError("Please enter your destination city."); return; }
+    if (!to.trim()) { setError("Please enter your destination city."); return; }
     if (from.trim().toLowerCase() === to.trim().toLowerCase()) { setError("Origin and destination can't be the same!"); return; }
     setError(""); setLoading(true); setSearched(true);
     await new Promise(r => setTimeout(r, 1800));
     const result = generateTrips(from, to, budget, duration, interests);
     setTrips(result);
     setLoading(false);
-    setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      // 🔥 zoom effect
+      if (resultsRef.current) {
+        resultsRef.current.style.transform = "scale(0.98)";
+        resultsRef.current.style.transition = "all 0.4s ease";
+
+        setTimeout(() => {
+          resultsRef.current.style.transform = "scale(1)";
+        }, 200);
+      }
+    }, 100);
   };
 
   const applyRoute = ({ from: f, to: t, budget: b }) => {
@@ -539,7 +633,27 @@ export default function App() {
   ];
 
   return (
-    <div style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", background: "#F9FAFB", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", background: "linear-gradient(180deg, #0F0C29 0%, #302B63 40%, #F9FAFB 100%)", minHeight: "100vh", position: "relative", zIndex: 1, }}>
+      <div style={{
+        position: "fixed",
+        top: "10%",
+        left: "10%",
+        width: 300,
+        height: 300,
+        background: "radial-gradient(circle, rgba(99,102,241,0.15), transparent 70%)",
+        filter: "blur(80px)",
+        zIndex: 0
+      }} />
+      <div style={{
+        position: "fixed",
+        bottom: "10%",
+        right: "10%",
+        width: 300,
+        height: 300,
+        background: "radial-gradient(circle, rgba(236,72,153,0.15), transparent 70%)",
+        filter: "blur(80px)",
+        zIndex: 0
+      }} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         *{box-sizing:border-box}
@@ -562,7 +676,7 @@ export default function App() {
       </nav>
 
       {/* ── HERO ── */}
-      <div style={{ position: "relative", overflow: "hidden", background: "linear-gradient(145deg, #0F0C29 0%, #302B63 45%, #24243e 100%)", minHeight: "92vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "80px 20px 60px" }}>
+      <div style={{ position: "relative", overflow: "hidden", background: "radial-gradient(circle at 20% 20%, rgba(99,102,241,0.25), transparent 40%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.2), transparent 40%), linear-gradient(180deg, #0F0C29 0%, #1E1B4B 100%)", minHeight: "92vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "80px 20px 60px" }}>
         {/* Parallax floating orbs */}
         <div style={{ position: "absolute", top: "15%", left: "8%", width: 480, height: 480, borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%)", transform: `translateY(${scrollY * 0.25}px)`, pointerEvents: "none" }} />
         <div style={{ position: "absolute", bottom: "5%", right: "5%", width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(240,147,251,0.2) 0%, transparent 70%)", transform: `translateY(${-scrollY * 0.15}px)`, pointerEvents: "none" }} />
@@ -570,7 +684,7 @@ export default function App() {
 
         {/* Floating icons */}
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
-          {["🏔️","🌊","🛕","🏖️","🌿","🏛️"].map((e, i) => (
+          {["🏔️", "🌊", "🛕", "🏖️", "🌿", "🏛️"].map((e, i) => (
             <div key={i} style={{ position: "absolute", fontSize: 28, opacity: 0.12, top: `${15 + i * 13}%`, left: `${5 + (i % 2) * 88}%`, transform: `translateY(${scrollY * (0.05 + i * 0.03) * (i % 2 ? 1 : -1)}px) rotate(${i * 15}deg)` }}>{e}</div>
           ))}
         </div>
@@ -595,29 +709,87 @@ export default function App() {
           </p>
 
           {/* ── INPUT CARD ── */}
-          <div style={{ background: "#fff", borderRadius: 24, padding: "32px", boxShadow: "0 32px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)" }}>
+          <div
+            style={{
+              background: "rgba(255,255,255,0.85)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255,255,255,0.3)",
+              boxShadow: "0 25px 80px rgba(0,0,0,0.12)",
+              outline: "1px solid rgba(255,255,255,0.4)",
+              borderRadius: 24,
+              padding: "32px",
+              transition: "all 0.3s ease"
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = "translateY(-6px) scale(1.01)";
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = "";
+            }}
+          >
 
             {/* Route Row */}
             <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap" }}>
               <CityInput label="From" placeholder="e.g. Bhopal, Delhi, Mumbai" value={from} onChange={setFrom} icon="🛫" />
+
               <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#F3F4F6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: "pointer" }}
-                  onClick={() => { const t = from; setFrom(to); setTo(t); }}>⇄</div>
+                <div
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: "50%",
+                    background: "linear-gradient(135deg, #6366F1, #7C3AED)",
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 16,
+                    cursor: "pointer",
+                    boxShadow: "0 8px 20px rgba(99,102,241,0.4)",
+                    transition: "all 0.2s ease"
+                  }}
+                  onMouseEnter={e => e.currentTarget.style.transform = "scale(1.1)"}
+                  onMouseLeave={e => e.currentTarget.style.transform = ""}
+                  onClick={() => { const t = from; setFrom(to); setTo(t); }}
+                >
+                  ⇄
+                </div>
               </div>
+
               <CityInput label="To" placeholder="e.g. Jaipur, Goa, Manali" value={to} onChange={setTo} icon="🛬" />
             </div>
 
             {/* Budget */}
             <div style={{ marginBottom: 24 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase" }}>💰 Total Budget (per person)</label>
-                <div style={{ background: "#F3F4F6", borderRadius: 10, padding: "6px 14px" }}>
-                  <span style={{ fontSize: 20, fontWeight: 900, color: "#0A0A0A", letterSpacing: "-0.5px" }}>₹{budget.toLocaleString("en-IN")}</span>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                  💰 Total Budget (per person)
+                </label>
+
+                <div
+                  style={{
+                    background: "linear-gradient(135deg, #EEF2FF, #E0E7FF)",
+                    border: "1px solid #C7D2FE",
+                    borderRadius: 10,
+                    padding: "6px 14px"
+                  }}
+                >
+                  <span style={{ fontSize: 20, fontWeight: 900, color: "#0A0A0A", letterSpacing: "-0.5px" }}>
+                    ₹{budget.toLocaleString("en-IN")}
+                  </span>
                 </div>
               </div>
-              <input type="range" min="1500" max="20000" step="500" value={budget}
+
+              <input
+                type="range"
+                min="1500"
+                max="20000"
+                step="500"
+                value={budget}
                 onChange={e => setBudget(Number(e.target.value))}
-                style={{ width: "100%", accentColor: "#6366F1" }} />
+                style={{ width: "100%", accentColor: "#6366F1" }}
+              />
+
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
                 <span style={{ fontSize: 11, color: "#9CA3AF" }}>₹1,500 (budget)</span>
                 <span style={{ fontSize: 11, color: "#9CA3AF" }}>₹20,000 (premium)</span>
@@ -626,26 +798,72 @@ export default function App() {
 
             {/* Duration + Interests */}
             <div style={{ display: "flex", gap: 20, marginBottom: 24, flexWrap: "wrap" }}>
+
+              {/* Duration */}
               <div style={{ flex: 1, minWidth: 200 }}>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>📅 Duration (nights)</label>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>
+                  📅 Duration (nights)
+                </label>
+
                 <div style={{ display: "flex", gap: 8 }}>
                   {[1, 2, 3, 4, 5].map(d => (
-                    <button key={d} onClick={() => setDuration(d)}
-                      style={{ flex: 1, padding: "10px 0", borderRadius: 10, border: duration === d ? "2px solid #6366F1" : "1.5px solid #E5E7EB", background: duration === d ? "#6366F1" : "#fff", color: duration === d ? "#fff" : "#374151", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+                    <button
+                      key={d}
+                      onClick={() => setDuration(d)}
+                      style={{
+                        flex: 1,
+                        padding: "10px 0",
+                        borderRadius: 10,
+                        border: duration === d ? "2px solid #6366F1" : "1.5px solid #E5E7EB",
+                        background: duration === d ? "#6366F1" : "#fff",
+                        color: duration === d ? "#fff" : "#374151",
+                        fontWeight: 700,
+                        fontSize: 13,
+                        cursor: "pointer",
+                        fontFamily: "inherit",
+                        transition: "all 0.15s"
+                      }}
+                      onMouseEnter={e => {
+                        if (duration !== d) e.currentTarget.style.background = "#EEF2FF";
+                      }}
+                      onMouseLeave={e => {
+                        if (duration !== d) e.currentTarget.style.background = "#fff";
+                      }}
+                    >
                       {d}N
                     </button>
                   ))}
                 </div>
               </div>
 
+              {/* Interests */}
               <div style={{ flex: 1, minWidth: 200 }}>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>✨ Interests (optional)</label>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>
+                  ✨ Interests (optional)
+                </label>
+
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {INTEREST_OPTIONS.map(({ id, label, icon }) => {
                     const active = interests.includes(id);
                     return (
-                      <button key={id} onClick={() => toggleInterest(id)}
-                        style={{ padding: "7px 12px", borderRadius: 20, border: active ? "2px solid #6366F1" : "1.5px solid #E5E7EB", background: active ? "#EEF2FF" : "#F9FAFB", color: active ? "#4338CA" : "#6B7280", fontWeight: active ? 700 : 500, fontSize: 12, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+                      <button
+                        key={id}
+                        onClick={() => toggleInterest(id)}
+                        style={{
+                          padding: "7px 12px",
+                          borderRadius: 20,
+                          border: active ? "2px solid #6366F1" : "1.5px solid #E5E7EB",
+                          background: active ? "#EEF2FF" : "#F9FAFB",
+                          color: active ? "#4338CA" : "#6B7280",
+                          fontWeight: active ? 700 : 500,
+                          fontSize: 12,
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                          transition: "all 0.15s"
+                        }}
+                        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.05)"}
+                        onMouseLeave={e => e.currentTarget.style.transform = ""}
+                      >
                         {icon} {label}
                       </button>
                     );
@@ -654,20 +872,50 @@ export default function App() {
               </div>
             </div>
 
-            {error && <p style={{ margin: "0 0 16px", fontSize: 13, color: "#DC2626", background: "#FEF2F2", padding: "10px 14px", borderRadius: 10, border: "1px solid #FECACA" }}>⚠️ {error}</p>}
+            {/* Error */}
+            {error && (
+              <p style={{ margin: "0 0 16px", fontSize: 13, color: "#DC2626", background: "#FEF2F2", padding: "10px 14px", borderRadius: 10, border: "1px solid #FECACA" }}>
+                ⚠️ {error}
+              </p>
+            )}
 
-            <button onClick={handleGenerate}
-              style={{ width: "100%", padding: "18px 0", borderRadius: 14, background: "linear-gradient(135deg, #4F46E5, #7C3AED)", color: "#fff", fontWeight: 800, fontSize: 17, border: "none", cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.02em", boxShadow: "0 8px 32px rgba(79,70,229,0.4)", transition: "all 0.2s" }}
-              onMouseEnter={e => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 14px 40px rgba(79,70,229,0.5)"; }}
-              onMouseLeave={e => { e.target.style.transform = ""; e.target.style.boxShadow = "0 8px 32px rgba(79,70,229,0.4)"; }}>
-              {loading ? "✈️  Planning your perfect trip…" : "🗺️  Plan My Trip"}
+            {/* CTA Button */}
+            <button
+              onClick={handleGenerate}
+              style={{
+                width: "100%",
+                padding: "18px 0",
+                borderRadius: 14,
+                background: "linear-gradient(135deg, #4F46E5, #7C3AED)",
+                color: "#fff",
+                fontWeight: 800,
+                fontSize: 17,
+                border: "none",
+                cursor: "pointer",
+                fontFamily: "inherit",
+                letterSpacing: "0.02em",
+                boxShadow: "0 10px 30px rgba(79,70,229,0.4)",
+                transition: "all 0.25s ease"
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.transform = "translateY(-3px) scale(1.02)";
+                e.currentTarget.style.boxShadow = "0 20px 50px rgba(79,70,229,0.5)";
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.transform = "";
+                e.currentTarget.style.boxShadow = "0 10px 30px rgba(79,70,229,0.4)";
+              }}
+            >
+              {loading ? "✈️ Planning your perfect trip…" : "🗺️ Plan My Trip"}
             </button>
+
           </div>
 
-          <p style={{ textAlign: "center", color: "rgba(255,255,255,0.3)", fontSize: 12, marginTop: 20 }}>Works for any city pair in India • No sign-up required</p>
+          <p style={{ textAlign: "center", color: "rgba(255,255,255,0.3)", fontSize: 12, marginTop: 20 }}>
+            Works for any city pair in India • No sign-up required
+          </p>
         </div>
       </div>
-
       {/* ── STATS ── */}
       <StatsStrip />
 
