@@ -1,8 +1,8 @@
-# 🗺️ TravelGenie v2
+# 🗺️ TravelGenie
 
 > Smart trip planner for Indian college students — any city to any city, real costs, real itineraries.
 
-## ✨ What's New in v2
+## ✨ What's New in
 - Free city-to-city input (e.g. Bhopal → Jaipur, Mumbai → Goa)
 - City swap button (⇄)
 - Autocomplete for 68+ Indian cities
